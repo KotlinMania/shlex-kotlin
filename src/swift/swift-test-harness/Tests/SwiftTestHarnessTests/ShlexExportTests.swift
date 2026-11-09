@@ -1,9 +1,20 @@
-import XCTest
+import Testing
 import Shlex
 
-final class ShlexExportTests: XCTestCase {
-    func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Shlex swift module imported cleanly")
+@Suite("Shlex exported split behavior")
+struct ShlexExportTests {
+    @Test("Splits whitespace-separated words")
+    func splitsWords() {
+        #expect(split(inStr: "foo baz") == ["foo", "baz"])
+    }
+
+    @Test("Concatenates quoted and unquoted fragments")
+    func concatenatesQuotedFragments() {
+        #expect(split(inStr: "foo\"bar\"baz") == ["foobarbaz"])
+    }
+
+    @Test("Rejects an unmatched quote")
+    func rejectsUnmatchedQuote() {
+        #expect(split(inStr: "foo\"bar") == nil)
     }
 }
-

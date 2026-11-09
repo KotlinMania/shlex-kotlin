@@ -1,21 +1,20 @@
-#if canImport(Testing)
 import Testing
-import Template
+import Shlex
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
-    func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+@Suite("Shlex split behavior")
+struct ShlexSplitBehaviorTests {
+    @Test("Splits whitespace-separated words")
+    func splitsWords() {
+        #expect(split(inStr: "foo baz") == ["foo", "baz"])
+    }
+
+    @Test("Concatenates quoted and unquoted fragments")
+    func concatenatesQuotedFragments() {
+        #expect(split(inStr: "foo\"bar\"baz") == ["foobarbaz"])
+    }
+
+    @Test("Rejects an unmatched quote")
+    func rejectsUnmatchedQuote() {
+        #expect(split(inStr: "foo\"bar") == nil)
     }
 }
-#elseif canImport(XCTest)
-import XCTest
-import Template
-
-final class TemplateExportTests: XCTestCase {
-    func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
-    }
-}
-#endif

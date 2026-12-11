@@ -5,10 +5,10 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 1/2 (50.0%)
-- **Function parity:** 26/26 matched (target 31) — 100.0%
-- **Class/type parity:** 4/4 matched (target 5) — 100.0%
-- **Combined symbol parity:** 30/30 matched (target 36) — 100.0%
-- **Average inline-code cosine:** 0.21 (function body across 1 matched files)
+- **Function parity:** 21/26 matched (target 23) — 80.8%
+- **Class/type parity:** 4/4 matched (target 4) — 100.0%
+- **Combined symbol parity:** 25/30 matched (target 27) — 83.3%
+- **Average inline-code cosine:** 0.19 (function body across 1 matched files)
 - **Average documentation cosine:** 0.48 (doc text across 1 matched files)
 - **Cheat-zeroed Files:** 0
 - **Critical Issues:** 1 files with <0.60 function similarity
@@ -32,14 +32,14 @@ Every matched file is listed below with function and type symbol parity.
 ### 1. bytes
 
 - **Target:** `bytes.Shlex`
-- **Similarity:** 0.21
+- **Similarity:** 0.19
 - **Dependents:** 0
-- **Priority Score:** 3007.9
-- **Functions:** 26/26 matched (target 31)
-- **Missing functions:** _none_
-- **Types:** 4/4 matched (target 5)
+- **Priority Score:** 53008.1
+- **Functions:** 21/26 matched (target 23)
+- **Missing functions:** `test_invalid_utf8`, `test_split`, `test_lineno`, `test_quote`, `test_join`
+- **Types:** 4/4 matched
 - **Missing types:** _none_
-- **Tests:** 5/5 matched
+- **Tests:** 0/5 matched
 
 ## Success Criteria
 
